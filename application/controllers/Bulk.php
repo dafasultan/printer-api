@@ -26,10 +26,10 @@ class Bulk extends RestController
     public function testConnections_post()
     {
         header('Access-Control-Allow-Origin: *');
-        
+
         $raw_input = $this->input->raw_input_stream;
         $param = json_decode($raw_input, true) ?: $this->post();
-        
+
         $ipAddress = $param['ip'] ?? $param['ipAddress'] ?? null;
         $community = $param['community'] ?? 'public';
 
@@ -91,12 +91,9 @@ class Bulk extends RestController
                 return;
             }
 
-<<<<<<< HEAD
-=======
             // Log printer info for debugging
             log_message('debug', 'Getting details for printer: ' . $printer->name . ' (' . $printer->ipAddress . ')');
 
->>>>>>> dc0ea58e3b3339356c821937243e74cf469d023e
             $connectionTest = $this->snmp_lib->test_connection($printer->ipAddress, $printer->snmpCommunity ?? 'public');
 
             if (!$connectionTest['success']) {
@@ -115,27 +112,18 @@ class Bulk extends RestController
             $details = $this->snmp_lib->get_printer_details($printer->ipAddress, $printer->snmpCommunity ?? 'public');
 
             if ($details['success']) {
-<<<<<<< HEAD
-=======
                 // Log successful response for debugging
                 log_message('debug', 'Successfully retrieved printer details for: ' . $printer->name);
-                
->>>>>>> dc0ea58e3b3339356c821937243e74cf469d023e
+
                 $this->response([
                     'status' => 200,
                     'message' => 'Success',
                     'data' => $details['data']
                 ], $this::HTTP_OK);
             } else {
-<<<<<<< HEAD
-                $this->response([
-                    'status' => 502,
-                    'message' => 'Failed to get printer details',
-                    'error' => $details['error'] ?? null
-=======
                 // Log error for debugging
                 log_message('error', 'Failed to get printer details for: ' . $printer->name . ' - ' . ($details['message'] ?? 'Unknown error'));
-                
+
                 $this->response([
                     'status' => 502,
                     'message' => 'Failed to get printer details',
@@ -144,16 +132,12 @@ class Bulk extends RestController
                         'printer_ip' => $printer->ipAddress,
                         'community' => $printer->snmpCommunity ?? 'public'
                     ]
->>>>>>> dc0ea58e3b3339356c821937243e74cf469d023e
                 ], 502);
             }
 
         } catch (Exception $e) {
-<<<<<<< HEAD
-=======
             log_message('error', 'Exception in details_get: ' . $e->getMessage());
-            
->>>>>>> dc0ea58e3b3339356c821937243e74cf469d023e
+
             $this->response([
                 'status' => 500,
                 'message' => 'Error fetching printer details',
@@ -161,8 +145,6 @@ class Bulk extends RestController
             ], 500);
         }
     }
-<<<<<<< HEAD
-=======
 
     public function debug_options($id = null)
     {
@@ -214,7 +196,8 @@ class Bulk extends RestController
                         'ip' => $printer->ipAddress
                     ],
                     'quick_test' => $quick_test,
-                    'working_oids' => count(array_filter($quick_test, function($v) { return $v !== null && $v !== ''; }))
+                    'working_oids' => count(array_filter($quick_test, function ($v) {
+                        return $v !== null && $v !== ''; }))
                 ]
             ], $this::HTTP_OK);
 
@@ -225,5 +208,4 @@ class Bulk extends RestController
             ], 500);
         }
     }
->>>>>>> dc0ea58e3b3339356c821937243e74cf469d023e
 }
